@@ -1,0 +1,29 @@
+{
+  "name": "fastgpu",
+  "version": "1.2.0",
+  "description": "Live cloud GPU rental prices across 45+ clouds (H100, H200, B200, B300, A100, L40S, MI300X, RTX 5090/4090), open-model VRAM sizing (including DeepSeek-V4.1 Engram CPU offload), and LoRA/QLoRA fine-tuning cost estimation via FastGPU's zero-auth remote MCP server.",
+  "author": {
+    "name": "FastGPU",
+    "email": "hello@fastgpu.co"
+  },
+  "homepage": "https://fastgpu.co/docs",
+  "repository": "https://github.com/founden-bot/fastgpu-cursor-plugin",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "cursor",
+    "gpu",
+    "cloud-gpu",
+    "gpu-pricing",
+    "h100",
+    "b200",
+    "rtx-5090",
+    "vram-calculator",
+    "fine-tuning",
+    "llm",
+    "mlops"
+  ],
+  "logo": "assets/icon.png",
+  "skills": "./skills/",
+  "mcpServers": "mcp.json"
+}
