@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Needs network access to fastgpu.co, through the FastGPU MCP server or its public REST API."
 metadata:
   author: FastGPU
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # GPU procurement
@@ -64,7 +64,12 @@ Use `match_workload` for a job ("where should I run this, and what will it cost"
 | `active_params_b` | number | For a mixture-of-experts model: the parameters it runs per generated token, in billions (Qwen3-30B-A3B runs about 3). Used for tokens_per_sec and usd_per_million_tokens; the memory estimate still holds every expert. Omit it to use FastGPU's figure for a model it knows, or what the Hugging Face repo's own config.json states (workload.active_params_source says which). |
 | `engram_placement` | `gpu`, `host` | For a model with Engram memory tables (DeepSeek-V4.1): gpu (default) holds them in GPU memory; host keeps them in the machine's RAM, as SGLang's --engram-config '{"placement":"cpu"}' does, so vram_required_gb leaves them out and workload.engram_gb is the RAM the machine needs for them. A token reads only a few of their rows, so the per-token estimate is the same either way. |
 
-`list_gpu_prices` takes `vendor` and `tier` as optional filters and returns `gpus`, one row per GPU model with `cheapest_usd_hr`, `cheapest_provider`, `provider_count` and `page_url`.
+## A named GPU and its minimum rental cost
+
+For a price check, call `list_gpu_prices`. Use `gpu` for the requested card or family. Keep variants separate. Optional `vendor` and `tier` filters narrow the catalog.
+For example, a single H100 SXM with recently reported capacity takes `{"gpu":"h100-sxm","single_gpu":"true","in_stock":"true"}`. Set the stock constraint only when requested. Use these filters if the tool advertises them.
+Read `gpus` for the exact model. Check `cheapest_min_gpu_count` before quoting `cheapest_usd_hr`. If multiple GPUs are required, multiply the displayed per-GPU rate by the minimum count and show the hourly machine cost (`cheapest_instance_usd_hr`). Include `cheapest_billed_separately`, `cheapest_provider`, `cheapest_checked_at` or `updated_at`, and the source `page_url`.
+For a single GPU, require a minimum count of one. If a listing is sold out, stale, or cannot confirm a required constraint, tell the user what is missing. Where offered, quote `other_offer` separately with its own price, minimum and `rent_url`. Use the link from the chosen row when the user asks where to rent. Do not mix the cheapest rate with another provider's link.
 
 ## What the answer contains
 
