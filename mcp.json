@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "fastgpu": {
+      "url": "https://fastgpu.co/api/mcp"
+    }
+  }
+}
