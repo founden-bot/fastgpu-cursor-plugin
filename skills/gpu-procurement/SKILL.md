@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Needs network access to fastgpu.co, through the FastGPU MCP server or its public REST API."
 metadata:
   author: FastGPU
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # GPU procurement
@@ -80,6 +80,14 @@ For a single GPU, require a minimum count of one. If a listing is sold out, stal
 - `hero`: when a hyperscaler can run the same job, `hyperscaler_ceiling` names it and `savings_pct` says how much cheaper the first match is.
 
 Quote prices only from these fields, and give `page_url` with every price you quote so the user can verify it.
+
+## A cluster for weeks or months
+
+When the user needs many data-center GPUs held for a term (for example 64 B200 for 3 months, or a multi-node training cluster) rather than one setup rented by the hour, call `price_gpu_cluster` with `gpu`, `gpus` and `days`, and `region` when the user states where it must run. The REST twin is `GET https://fastgpu.co/api/v1/cluster-quote`.
+- `posted.options` are the posted cluster and commitment rates that apply to that exact size and term, cheapest whole order first: quote `total_usd` with its `usd_per_gpu_hr` and `term`, and say whether it is `self-serve` or by request (`buy`).
+- `desk.capacity_that_fits` is capacity listed on FastGPU's brokerage desk that could serve the order (its `location`, when it is `available` and the `terms` its holder takes). Holders are not named until the user asks to be introduced.
+- When the user wants quotes, give `desk.request_url`: the desk's request form pre-filled with the order. Filing it is free for the buyer, and the user files it themselves (the form asks for their own details and confirmation). Never file it for them.
+- Give `page_url` as the source of every rate.
 
 ## Handing off
 
