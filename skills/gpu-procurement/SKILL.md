@@ -1,11 +1,11 @@
 ---
 name: gpu-procurement
-description: "Find the cheapest cloud GPU setup that can run an AI job and keep it inside a budget before anything is rented. Sizes the job against FastGPU's live rental prices across GPU clouds, applies hard limits (maximum price per hour, maximum total for the job, maximum age of the price quote), then hands the launch to the provider's own tooling (Runpod's MCP server, SkyPilot, Hugging Face Jobs) or the provider's page. Use when the user wants to rent, launch, provision or price a GPU for training, fine-tuning or inference, asks which GPU or GPU cloud to use, asks what a GPU job will cost, or sets a GPU budget. The FastGPU tools it uses only compare prices: they never rent, launch or pay for anything."
+description: "Find the cheapest cloud GPU setup that can run an AI job and keep it inside a budget before anything is rented. Sizes the job against FastGPU's live rental prices across GPU clouds, applies hard limits (maximum price per hour, maximum total for the job, maximum age of the price quote), then hands the launch to the provider's own tooling (Runpod's MCP server, SkyPilot, Hugging Face Jobs) or the provider's page. Use when the user wants to rent, launch, provision or price a GPU for training, fine-tuning or inference, asks which GPU or GPU cloud to use, asks what a GPU job will cost, sets a GPU budget, or has to put the cost of GPU work into a grant proposal. The FastGPU tools it uses only compare prices: they never rent, launch or pay for anything."
 license: MIT
 compatibility: "Needs network access to fastgpu.co, through the FastGPU MCP server or its public REST API."
 metadata:
   author: FastGPU
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # GPU procurement
@@ -88,6 +88,14 @@ When the user needs many data-center GPUs held for a term (for example 64 B200 f
 - `desk.capacity_that_fits` is capacity listed on FastGPU's brokerage desk that could serve the order (its `location`, when it is `available` and the `terms` its holder takes). Holders are not named until the user asks to be introduced.
 - When the user wants quotes, give `desk.request_url`: the desk's request form pre-filled with the order. Filing it is free for the buyer, and the user files it themselves (the form asks for their own details and confirmation). Never file it for them.
 - Give `page_url` as the source of every rate.
+
+## A figure for a proposal or a budget
+
+When somebody else has to approve the money (a grant proposal, a lab's yearly budget), a live price is the wrong figure: it has moved by the time a reviewer checks it. Save an estimate instead, with `POST https://fastgpu.co/api/v1/estimates` (JSON body, no key). Its rate is the median of the last 30 days, and its page keeps the same figures at the same address.
+- Send `title` and `lines`, each line `{ label, gpu, gpus, hours, runs, year, note }`: `hours` is the clock time of one run, `note` says where the hours come from. `allowance_pct` (0, 10 or 20) covers failed runs, `currency` adds a second total.
+- Take the GPUs, hours and runs from the user. Name every one you worked out yourself in that line's `assumed` (`gpu`, `gpus`, `hours`, `runs`): the page then says so.
+- Show the user the title and lines and get a yes before you save: anyone who has the address can read the page, so names and anything confidential stay out.
+- Give the user `total_usd`, `url`, the ready `justification` paragraph and the `citation`, and `remove_url` as their private link to take their own words off the page. Say what `not_included` names.
 
 ## Handing off
 
