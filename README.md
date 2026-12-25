@@ -20,15 +20,18 @@ Add FastGPU's hosted Streamable HTTP MCP server to `.cursor/mcp.json` (project o
 
 - **`list_gpu_prices`**: Cheapest live on-demand rental rate per GPU model across marketplaces, neoclouds, and hyperscalers.
 - **`match_workload`**: Sizes open-weight Hugging Face LLMs, image, and video models (ComfyUI/FLUX.1/FLUX.2, Wan 2.2, HunyuanVideo 1.5, LTX-2, Qwen3/Qwen4, DeepSeek-R1 70B, Llama 3.3 70B) with weights + KV cache + Engram CPU-RAM offload, filters out pre-Ampere GPUs that lack native BF16 on modern image/video jobs, and ranks the cheapest live cloud GPU setups inside optional hourly (`budget_usd_hr`), total-job (`max_total_usd` + `duration_hours`), and quote-age (`max_quote_age_minutes`) caps.
-- **`estimate_finetune_cost`**: Estimates VRAM, runtime, and total cloud cost for LoRA, QLoRA, and full fine-tuning runs across live clouds.
+- **`estimate_finetune_cost`**: Estimates VRAM, runtime (using real measured fine-tuning speeds across 8 cloud GPUs: B200, H200, H100 SXM, A100 80GB, RTX 5090, RTX 4090, RTX PRO 4500, A40), and total cloud cost for LoRA, QLoRA, and full fine-tuning runs across live clouds.
+- **`plan_gpu_job`**: Plans exact total job cost, wall-clock runtime, target deadlines, and spot vs on-demand checkpoint tradeoffs for LoRA/QLoRA, GRPO reasoning, Flux/video LoRA, and batch inference workloads (`GET /api/v1/job-cost`).
 - **`price_gpu_cluster`**: Prices a cluster held for weeks or months (for example 64 B200 for 3 months) at every posted cluster and commitment rate that applies to that exact size and term, shows matching capacity listed on FastGPU's brokerage desk (holders not named), and returns the desk's request form pre-filled with the order. It never files a request itself.
+- **`check_gpu_quote`**: Benchmarks a reserved or multi-month GPU cluster quote against live market rates (`GET /api/v1/quote-check`).
 - **`skills/gpu-procurement/SKILL.md`**: Teaches Cursor to translate natural budgets into hard procurement limits, verify stock and quote freshness, and hand off to live provider pages only when you pick a setup.
 
 ## Other Assistants
 
 - **Claude Code:** `/plugin install fastgpu --marketplace founden-bot/fastgpu-claude-plugin`
 - **Gemini CLI:** `gemini extensions install https://github.com/founden-bot/fastgpu-gemini`
-- **Live web comparison & model-to-GPU guides:** [fastgpu.co/vram-calculator](https://fastgpu.co/vram-calculator) · [fastgpu.co/best-gpu-for](https://fastgpu.co/best-gpu-for) · [fastgpu.co/ai-video-cost](https://fastgpu.co/ai-video-cost) · [fastgpu.co/docs](https://fastgpu.co/docs)
+- **Live web comparison & Q1 2027 tools:** [fastgpu.co/gpu-job-cost-calculator](https://fastgpu.co/gpu-job-cost-calculator) · [fastgpu.co/fine-tuning-cost-calculator](https://fastgpu.co/fine-tuning-cost-calculator) · [fastgpu.co/vram-calculator](https://fastgpu.co/vram-calculator) · [fastgpu.co/best-gpu-for](https://fastgpu.co/best-gpu-for) · [fastgpu.co/gpu-pricing](https://fastgpu.co/gpu-pricing) · [fastgpu.co/docs](https://fastgpu.co/docs)
+- **Open Hugging Face Datasets & Spaces (CC BY 4.0):** [fastgpu/llm-finetune-gpu-benchmarks](https://huggingface.co/datasets/fastgpu/llm-finetune-gpu-benchmarks) · [fastgpu/cloud-gpu-prices](https://huggingface.co/datasets/fastgpu/cloud-gpu-prices) · [Hyperscaler vs GPU Cloud Savings Space](https://huggingface.co/spaces/fastgpu/hyperscaler-vs-gpu-cloud-calculator)
 
 *Some of the links are from our partners. We might earn a commission if you click one.*
 
