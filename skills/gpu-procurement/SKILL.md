@@ -17,7 +17,7 @@ Choose the cheapest cloud GPU setup that can run a job, inside the user's budget
 - **MCP (preferred):** the `match_workload` and `list_gpu_prices` tools of the FastGPU MCP server at `https://fastgpu.co/api/mcp` (Streamable HTTP, no account, no key).
 - **REST (the same answers):** `GET https://fastgpu.co/api/v1/match` and `GET https://fastgpu.co/api/v1/gpus` take the same inputs as query parameters and return the same JSON.
 
-Use `match_workload` for a job ("where should I run this, and what will it cost"). Use `list_gpu_prices` when the user only wants the going rate of a named GPU. Use `estimate_finetune_cost` when the job is a fine-tune and the user wants the whole run priced (how long it takes and what it costs on each GPU that can hold it).
+Use `match_workload` for a job ("where should I run this, and what will it cost"). Use `list_gpu_prices` when the user only wants the going rate of a named GPU. Use `get_model_gpu_matrix` when comparing multiple current open-weight LLMs and video/image models side by side across B200, H200, H100 SXM, RTX 5090, and RTX 4090 (or fetch `https://fastgpu.co/gpu-prices.md` for concise Markdown tables). Use `plan_monthly_inference` when the user wants 24/7 monthly inference or generation costs (vLLM / SGLang LLMs, ComfyUI image/video farms, Whisper audio, or embeddings) comparing flexible hourly clouds against flat-rate monthly GPU servers. Use `estimate_finetune_cost` when the job is a fine-tune and the user wants the whole run priced (how long it takes and what it costs on each GPU that can hold it).
 
 ## Steps
 
@@ -99,16 +99,16 @@ When somebody else has to approve the money (a grant proposal, a lab's yearly bu
 
 ## Handing off
 
-Each provider launches through its own tooling, on the user's own account. Documented by the vendors as follows (checked 2026-10-04):
+Each provider launches through its own tooling, on the user's own account. Documented by the vendors as follows (checked 2026-12-25):
 
 | Tooling | Use it when | What it is | Vendor documentation |
 | :- | :- | :- | :- |
-| Runpod MCP server | `provider` is `runpod` | Runpod's official MCP server manages Pods and endpoints in the user's own Runpod account. Hosted at `https://mcp.getrunpod.io/` (Streamable HTTP, the user signs in with Runpod), or the local package `@runpod/mcp-server` with the user's API key. | https://docs.runpod.io/get-started/mcp-servers |
+| Runpod MCP server | `provider` is `runpod` | Runpod's official MCP server manages Pods and endpoints in the user's own Runpod account. Hosted at `https://mcp.runpod.io/` (Streamable HTTP, the user signs in with Runpod), or the local package `@runpod/mcp-server` with the user's API key. | https://docs.runpod.io/get-started/mcp-servers |
 | SkyPilot | a `provider` in the SkyPilot table below | SkyPilot's official agent skill and `sky` CLI launch on the user's own cloud accounts. `sky check` lists the clouds enabled on the machine; `sky launch --infra <cloud> --gpus <GPU>:<count>` launches, `--dryrun` shows the plan without launching, `-i <minutes> --down` tears the cluster down when it goes idle. | https://docs.skypilot.ai/en/latest/getting-started/skill.html |
 | Hugging Face Jobs | none: Hugging Face is not a provider in FastGPU's price feed | The official `hf jobs` CLI runs a job on Hugging Face hardware billed to the user's Hugging Face account. `hf jobs hardware` lists the flavors with their current prices; `hf jobs run --flavor <flavor> --timeout <duration> <image> <command>` starts one. Offer it only when the user already works on the Hub, and compare its listed price with the FastGPU match before recommending it. | https://huggingface.co/docs/huggingface_hub/guides/jobs |
 | The provider's page | any other `provider`, or the user has no tooling connected | `rent_url` opens the chosen offer on the provider's own site; `page_url` opens the GPU's live price page with every offer. | the `rent_url` of the chosen row |
 
-SkyPilot's name for each provider it can launch on (the pip extra, `skypilot[<name>]`; source https://docs.skypilot.ai/en/latest/getting-started/installation.html, checked 2026-10-04). Confirm with `sky check` which of them the user has enabled:
+SkyPilot's name for each provider it can launch on (the pip extra, `skypilot[<name>]`; source https://docs.skypilot.ai/en/latest/getting-started/installation.html, checked 2026-12-25). Confirm with `sky check` which of them the user has enabled:
 
 | `provider` | SkyPilot cloud |
 | :- | :- |
@@ -124,6 +124,7 @@ SkyPilot's name for each provider it can launch on (the pip extra, `skypilot[<na
 | `paperspace` | `paperspace` |
 | `fluidstack` | `fluidstack` |
 | `cudo` | `cudo` |
+| `modal` | `modal` |
 
 Use tooling the user already has connected. If none is connected, do not install or configure anything on your own: give the user `page_url` and the vendor documentation link, and let them decide.
 
