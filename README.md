@@ -6,7 +6,7 @@ Live cloud GPU rental prices across 45+ clouds (H100, H200, B200, B300, A100, L4
 
 [Compare live rentals](https://fastgpu-gpu-workload-budget.static.hf.space/#from=cursor) for one dense model. Include startup time, spot interruptions, disk and transfer charges. Reopen the link before renting to see how the total changed.
 
-With the full plugin installed, ask for the [workload budget skill](skills/gpu-workload-budget/) or try
+For a project skill, copy the complete [gpu-workload-budget folder](skills/gpu-workload-budget/) including its scripts into `.cursor/skills/` at the root of your project. Reopen the project in Cursor. The [workload budget skill](skills/gpu-workload-budget/) also compares month-to-month servers for the endpoint. Try this example.
 
 > /gpu-workload-budget Budget an 8B dense model for Q1 2027. Run 13 QLoRA jobs of 50M tokens each, serve it 24 hours a day and process 90 offline batches of 50M input and 10M output tokens each. Compare spot with one interruption per job against on-demand. Keep the total under $500.
 
