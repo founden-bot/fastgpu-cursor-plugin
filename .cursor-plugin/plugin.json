@@ -1,7 +1,7 @@
 {
   "name": "fastgpu",
-  "version": "1.4.0",
-  "description": "Live cloud GPU rental prices across 45+ clouds (H100, H200, B200, B300, A100, L40S, MI300X, RTX 5090/4090), open-model VRAM sizing (including DeepSeek-V4.1 Engram CPU offload), and LoRA/QLoRA fine-tuning cost estimation via FastGPU's zero-auth remote MCP server.",
+  "version": "1.5.0",
+  "description": "Compare live GPU rentals, size an open model, price a cluster or plan a Q1 2027 budget for fine-tuning, serving and batch inference. Read-only, no API key.",
   "author": {
     "name": "FastGPU",
     "email": "hello@fastgpu.co"

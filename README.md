@@ -1,6 +1,18 @@
 # FastGPU Plugin for Cursor
 
 Live cloud GPU rental prices across 45+ clouds (H100, H200, B200, B300, A100, L40S, MI300X, RTX 5090, RTX 4090), open-model VRAM sizing, and LoRA/QLoRA fine-tuning cost estimation inside Cursor. Zero authentication, no API key required.
+<!-- workload-budget -->
+## Budget a quarter of fine-tuning, serving and batch inference
+
+[Compare live rentals](https://fastgpu-gpu-workload-budget.static.hf.space/#from=cursor) for one dense model. Include startup time, spot interruptions, disk and transfer charges. Reopen the link before renting to see how the total changed.
+
+With the full plugin installed, ask for the [workload budget skill](skills/gpu-workload-budget/) or try
+
+> /gpu-workload-budget Budget an 8B dense model for Q1 2027. Run 13 QLoRA jobs of 50M tokens each, serve it 24 hours a day and process 90 offline batches of 50M input and 10M output tokens each. Compare spot with one interruption per job against on-demand. Keep the total under $500.
+
+The optional local calculator uses Node.js with built-in fetch. It sends numeric sizing inputs and workload settings to the public FastGPU price APIs. Your spending limit and cost adjustments stay local unless you share the plan link. The hosted MCP connection alone supports individual job and inference quotes.
+<!-- /workload-budget -->
+
 
 ## Install in Cursor
 
