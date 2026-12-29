@@ -152,16 +152,22 @@ function options(p,kind,data,from,onSpace,now) {
     const usage=rate*(monthly?months:hours*repeats);
     const compute=cents(usage);
     const disk=cents((p.costs[offer.provider]?.disk??0)*diskHours);
-    const source=onSpace?"hf":"cli";
-    rent.searchParams.set("src",source+"-budget-"+kind);
-    rent.searchParams.set("via","budget-"+from);
+    // A terminal or an assistant cannot supply a browser press on the Space.
+    // Give them the live provider/GPU offers page directly, so the origin and
+    // selected configuration survive the visit and the renter chooses the offer.
+    const review=track(SITE+"/providers/"+offer.provider+"/"+page.pathname.slice(6)+"#offers",
+      from,["review",kind,offer.provider,count,mode].join("-"));
+    if(onSpace) {
+      rent.searchParams.set("src","hf-budget-"+kind);
+      rent.searchParams.set("via","budget-"+from);
+    }
     const label=offer.provider_label;
     const guide=launchGuides.has(offer.provider)?track(SITE+"/providers/"+offer.provider+"#start",from,"fund-"+kind):null;
     const alert=track(page.href+"#price-alert",from,"alert-"+kind);
     const item={kind,provider:offer.provider,label,gpu:row.gpu,count,mode,rate,months,run,elapsed,hours,repeats,compute,disk,diskHours,guide,alert,
       total:compute+disk,availability:offer.availability,measured:row.measured_timing===true,
       throughput:service?row.throughput_label:null,checkpoints:spot?offer.checkpoint_count:null,
-      rent:rent.href,page:page.href,slug:page.pathname.slice(6)};
+      rent:onSpace?rent.href:review,page:page.href,slug:page.pathname.slice(6)};
     const id=item.provider+"/"+mode;
     const prev=best.get(id);
     if (!prev || item.total<prev.total || (item.total===prev.total && item.elapsed<prev.elapsed)) best.set(id,item);
