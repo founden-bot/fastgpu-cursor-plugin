@@ -54,3 +54,9 @@ Add FastGPU's hosted Streamable HTTP MCP server to `.cursor/mcp.json` (project o
 ## License
 
 MIT
+
+## Q1 2027 GPU Rental vs. LLM API Break-Even & Bare-Metal Servers
+
+- **[24/7 GPU Inference vs. LLM API Calculator](https://fastgpu.co/gpu-inference-cost-calculator?utm_source=github&utm_medium=readme&utm_campaign=fastgpu-cursor-plugin)**: compare monthly self-hosted GPU bills against per-token LLM API spend for Qwen4-35B-A3B, DeepSeek-V4.1-Flash, GLM-5.4, and Llama 3.3 70B.
+- **[Dedicated Bare-Metal GPU Servers](https://fastgpu.co/bare-metal-gpu?utm_source=github&utm_medium=readme&utm_campaign=fastgpu-cursor-plugin)** and **[8-GPU Server Rental](https://fastgpu.co/8-gpu-server-rental?utm_source=github&utm_medium=readme&utm_campaign=fastgpu-cursor-plugin)**: live monthly bare-metal H100, H200, B200, L40S, and RTX 5090 rates alongside [Vultr $300 starter credit](https://fastgpu.co/free-gpu-credits/vultr) and [Database Mart 10% off (FASTGPU10)](https://fastgpu.co/free-gpu-credits/databasemart).
+- **[Interactive Hugging Face Space](https://huggingface.co/spaces/fastgpu/llm-inference-cost-calculator)**: browser-based Q1 2027 break-even estimator.
