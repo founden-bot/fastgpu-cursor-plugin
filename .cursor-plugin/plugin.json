@@ -1,7 +1,7 @@
 {
   "name": "fastgpu",
-  "version": "1.5.2",
-  "description": "Compare live GPU rentals, size an open model, price a cluster or plan a Q1 2027 budget for fine-tuning, serving and batch inference. Read-only, no API key.",
+  "version": "2.0.0",
+  "description": "Compare live cloud GPU prices across 45+ clouds, size open models, launch and manage GPUs across RunPod, Vast.ai, and Hyperstack via OAuth 2.1 MCP, and plan Q1 2027 workloads.",
   "author": {
     "name": "FastGPU",
     "email": "hello@fastgpu.co"
@@ -11,7 +11,9 @@
   "license": "MIT",
   "keywords": [
     "mcp",
+    "oauth",
     "cursor",
+    "grok",
     "gpu",
     "cloud-gpu",
     "gpu-pricing",
