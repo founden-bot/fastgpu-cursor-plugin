@@ -1,6 +1,7 @@
-# FastGPU Plugin for Cursor
+# FastGPU Plugin for Cursor & Grok Bot
 
-Live cloud GPU rental prices across 45+ clouds (H100, H200, B200, B300, A100, L40S, MI300X, RTX 5090, RTX 4090), open-model VRAM sizing, and LoRA/QLoRA fine-tuning cost estimation inside Cursor. Zero authentication, no API key required.
+Compare live cloud GPU rental prices across 45+ clouds (H100, H200, B200, B300, A100, L40S, MI300X, RTX 5090, RTX 4090), size open-weight LLMs and video/image models, benchmark measured vLLM serving speeds, AND launch or stop real cloud GPUs across RunPod, Vast.ai, and Hyperstack directly from Cursor or Grok Bot via one-click OAuth 2.1 remote MCP.
+
 <!-- workload-budget -->
 ## Budget a quarter of fine-tuning, serving and batch inference
 
@@ -13,40 +14,54 @@ For a project skill, copy the complete [gpu-workload-budget folder](skills/gpu-w
 The optional local calculator uses Node.js with built-in fetch. It sends numeric sizing inputs and workload settings to the public FastGPU price APIs. Your spending limit and cost adjustments stay local unless you share the plan link. The hosted MCP connection alone supports individual job and inference quotes.
 <!-- /workload-budget -->
 
+## Install in Cursor or Grok Bot (OAuth 2.1 Remote MCP)
 
-## Install in Cursor
-
-Add FastGPU's hosted Streamable HTTP MCP server to `.cursor/mcp.json` (project or `~/.cursor/mcp.json` globally):
+Add FastGPU's hosted OAuth 2.1 Streamable HTTP MCP server to `.cursor/mcp.json` (project or `~/.cursor/mcp.json` globally):
 
 ```json
 {
   "mcpServers": {
     "fastgpu": {
-      "url": "https://fastgpu.co/api/mcp"
+      "url": "https://fastgpu.co/api/mcp/connect"
     }
   }
 }
 ```
 
-## Included Tools & Skill
+Cursor and Grok Bot automatically discover FastGPU's OAuth 2.1 metadata via `/.well-known/oauth-protected-resource/api/mcp/connect` and `/.well-known/oauth-authorization-server`, register via RFC 7591, and open a one-click sign-in and Allow screen at `https://fastgpu.co/oauth/authorize`.
 
+- **Focused GPU Router server (launch & manage GPUs only):** `https://fastgpu.co/api/mcp/router`
+- **Public read-only price comparison server (no sign-in required):** `https://fastgpu.co/api/mcp`
+
+## Included Tools & Skills
+
+### GPU Router, Wallet & History Tools (OAuth 2.1)
+- **`check_wallet_balance`**: Check your prepaid FastGPU GPU router wallet balance, reserved funds, active instances, Data API plan, and one-click Stripe top-up links.
+- **`launch_gpu`**: Route any described AI/ML workload to the cheapest in-stock connected cloud (RunPod, Vast.ai, Hyperstack) and provision a live Jupyter-ready GPU billed by the second. Returns a direct Stripe top-up link if wallet balance is below the launch reserve.
+- **`list_gpu_instances`**: Refresh and list running/recent GPU instances with live Jupyter/SSH connection links, GPU utilization telemetry, and accrued runtime cost.
+- **`stop_gpu_instance`**: Terminate a running GPU instance on the provider and settle actual elapsed runtime to your wallet.
+- **`get_gpu_price_history`**: Query daily GPU price series and raw timestamped market observations (with direct upgrade checkout links if a deeper tier is needed).
+- **`get_buyer_pack_checkout`**: Get direct one-time Stripe Checkout links (no subscription, instant PDF business invoice) for FastGPU's Q1 2027 Buyer Packs ($29 Team GPU Alerts, $49 GPU Price Files, $69 Bundle).
+
+### Live Market Comparison, Sizing & Cluster Tools
 - **`list_gpu_prices`**: Cheapest live on-demand rental rate per GPU model across marketplaces, neoclouds, and hyperscalers.
-- **`match_workload`**: Sizes open-weight Hugging Face LLMs, image, and video models (ComfyUI/FLUX.1/FLUX.2, Wan 2.2, HunyuanVideo 1.5, LTX-2, Qwen3/Qwen4, DeepSeek-R1 70B, Llama 3.3 70B) with weights + KV cache + Engram CPU-RAM offload, filters out pre-Ampere GPUs that lack native BF16 on modern image/video jobs, and ranks the cheapest live cloud GPU setups inside optional hourly (`budget_usd_hr`), total-job (`max_total_usd` + `duration_hours`), and quote-age (`max_quote_age_minutes`) caps.
-- **`estimate_finetune_cost`**: Estimates VRAM, runtime (using real measured fine-tuning speeds across 8 cloud GPUs: B200, H200, H100 SXM, A100 80GB, RTX 5090, RTX 4090, RTX PRO 4500, A40), and total cloud cost for LoRA, QLoRA, and full fine-tuning runs across live clouds.
-- **`plan_gpu_job`**: Plans exact total job cost, wall-clock runtime, target deadlines, and spot vs on-demand checkpoint tradeoffs for LoRA/QLoRA, GRPO reasoning, Flux/video LoRA, and batch inference workloads (`GET /api/v1/job-cost`).
-- **`plan_monthly_inference`**: Plans 24/7 monthly cloud GPU inference and generation costs (vLLM/SGLang open-weight LLMs with KV-cache sizing, ComfyUI video/image farms backed by measured Wan 2.2, LTX 2.5, and Z-Image Turbo timings, Whisper audio transcription, and embeddings), comparing flexible hourly clouds side by side with flat-rate monthly GPU servers and break-even hours (`GET /api/v1/inference-cost`).
-- **`estimate_creative_gpu_cost`**: Calculates real cost per video-minute (Wan 2.2, LTX 2.5, HunyuanVideo 1.5/13B), cost per 1,000 images (Z-Image Turbo, FLUX.1-dev), and cost per LoRA training run (Z-Image Turbo, FLUX.2 klein 4B, Wan 2.2 14B, HunyuanVideo 1.5) across 1x/2x/4x/8x parallel GPUs, on-demand vs spot tradeoffs, and 1-click RunPod ComfyUI/AI-Toolkit templates (`GET /api/v1/creative-cost`).
-- **`list_llm_serving_speeds`**: Real hardware-timed vLLM serving speeds (1, 16, 64, and 256 concurrent users) across rented cloud GPUs (H100 SXM, RTX PRO 6000, A100 80GB, RTX 5090, RTX 4090) with live on-demand hourly rates, $/1M answer tokens, median TTFT, power draw, and direct rental links (`GET /api/v1/serving-speeds`, JSON/CSV/Markdown).
-- **`get_model_gpu_matrix`**: Returns the live Q1 2027 Model-to-GPU Cost & Throughput Matrix across 15 current open-weight LLMs (Qwen3/Qwen4, Gemma 4 31B, Muse Glimmer 30B, Mistral 5 Nano 95B, Llama 3.3 70B, gpt-oss-120b, DeepSeek V3.2 & V4.1 Flash) and video/image models (Wan 2.2, LTX 2.5, HunyuanVideo 1.5, Z-Image Turbo, FLUX.2 / FLUX.1-dev) on B200, H200, H100 SXM, RTX 5090, and RTX 4090 (`GET /api/v1/matrix`, or Markdown via `/gpu-prices.md` and `/model-gpu-matrix.md`).
-- **`price_gpu_cluster`**: Prices a cluster held for weeks or months (for example 64 B200 for 3 months) at every posted cluster and commitment rate that applies to that exact size and term, shows matching capacity listed on FastGPU's brokerage desk (holders not named), and returns the desk's request form pre-filled with the order. It never files a request itself.
-- **`check_gpu_quote`**: Benchmarks a reserved or multi-month GPU cluster quote against live market rates (`GET /api/v1/quote-check`).
-- **`skills/gpu-procurement/SKILL.md`**: Teaches Cursor to translate natural budgets into hard procurement limits, verify stock and quote freshness, and hand off to live provider pages only when you pick a setup.
+- **`match_workload`**: Sizes open-weight Hugging Face LLMs, image, and video models (ComfyUI/FLUX.1/FLUX.2, Wan 2.2, HunyuanVideo 1.5, LTX-2, Qwen3/Qwen4, DeepSeek-R1 70B, Llama 3.3 70B) with weights + KV cache + Engram CPU-RAM offload, filters out pre-Ampere GPUs that lack native BF16 on modern image/video jobs, and ranks the cheapest live cloud GPU setups inside optional hourly, total-job, and quote-age caps.
+- **`estimate_finetune_cost`**: Estimates VRAM, runtime (using real measured fine-tuning speeds across 8 cloud GPUs), and total cloud cost for LoRA, QLoRA, and full fine-tuning runs across live clouds.
+- **`plan_gpu_job`**: Plans exact total job cost, wall-clock runtime, target deadlines, and spot vs on-demand checkpoint tradeoffs.
+- **`plan_monthly_inference`**: Plans 24/7 monthly cloud GPU inference and generation costs comparing flexible hourly clouds with flat-rate monthly GPU servers and break-even hours.
+- **`estimate_creative_gpu_cost`**: Calculates real cost per video-minute, cost per 1,000 images, and cost per LoRA training run across 1x/2x/4x/8x parallel GPUs.
+- **`list_llm_serving_speeds`**: Real hardware-timed vLLM serving speeds (1, 16, 64, and 256 concurrent users) with live $/1M answer tokens and median TTFT.
+- **`get_model_gpu_matrix`**: Live Q1 2027 Model-to-GPU Cost & Throughput Matrix across 15 current open-weight LLMs and video/image models.
+- **`price_gpu_cluster`**: Prices a multi-node GPU cluster held for weeks or months across posted commitment rates and FastGPU's brokerage desk capacity board.
+- **`check_gpu_quote`**: Benchmarks a reserved or multi-month GPU cluster quote against live market rates.
+- **`compare_short_gpu_jobs`**: Compares short-duration GPU jobs factoring in startup time and per-second vs per-minute vs per-hour billing increments.
+- **`skills/gpu-procurement/SKILL.md`** & **`skills/gpu-workload-budget/SKILL.md`**: Teach Cursor to translate budgets into hard procurement limits and verify stock and quote freshness.
 
 ## Other Assistants
 
 - **Claude Code:** `/plugin install fastgpu --marketplace founden-bot/fastgpu-claude-plugin`
 - **Gemini CLI:** `gemini extensions install https://github.com/founden-bot/fastgpu-gemini`
-- **Live web comparison & Q1 2027 tools:** [fastgpu.co/llm-tokens-per-second](https://fastgpu.co/llm-tokens-per-second) · [fastgpu.co/model-gpu-matrix](https://fastgpu.co/model-gpu-matrix) · [fastgpu.co/gpu-prices.md](https://fastgpu.co/gpu-prices.md) · [fastgpu.co/comfyui-video-lora-cost-calculator](https://fastgpu.co/comfyui-video-lora-cost-calculator) · [fastgpu.co/gpu-inference-cost-calculator](https://fastgpu.co/gpu-inference-cost-calculator) · [fastgpu.co/gpu-job-cost-calculator](https://fastgpu.co/gpu-job-cost-calculator) · [fastgpu.co/fine-tuning-cost-calculator](https://fastgpu.co/fine-tuning-cost-calculator) · [fastgpu.co/vram-calculator](https://fastgpu.co/vram-calculator) · [fastgpu.co/best-gpu-for](https://fastgpu.co/best-gpu-for) · [fastgpu.co/gpu-pricing](https://fastgpu.co/gpu-pricing) · [fastgpu.co/docs](https://fastgpu.co/docs)
+- **Live web comparison & Q1 2027 tools:** [fastgpu.co/llm-tokens-per-second](https://fastgpu.co/llm-tokens-per-second) · [fastgpu.co/model-gpu-matrix](https://fastgpu.co/model-gpu-matrix) · [fastgpu.co/gpu-prices.md](https://fastgpu.co/gpu-prices.md) · [fastgpu.co/comfyui-video-lora-cost-calculator](https://fastgpu.co/comfyui-video-lora-cost-calculator) · [fastgpu.co/gpu-inference-cost-calculator](https://fastgpu.co/gpu-inference-cost-calculator) · [fastgpu.co/gpu-job-cost-calculator](https://fastgpu.co/gpu-job-cost-calculator) · [fastgpu.co/fine-tuning-cost-calculator](https://fastgpu.co/fine-tuning-cost-calculator) · [fastgpu.co/vram-calculator](https://fastgpu.co/vram-calculator) · [fastgpu.co/best-gpu-for](https://fastgpu.co/best-gpu-for) · [fastgpu.co/gpu-pricing](https://fastgpu.co/gpu-pricing) · [fastgpu.co/gpu-buyer-pack](https://fastgpu.co/gpu-buyer-pack) · [fastgpu.co/docs](https://fastgpu.co/docs)
 - **Open Hugging Face Datasets & Spaces (CC BY 4.0):** [LLM Tokens/sec Space](https://huggingface.co/spaces/fastgpu/llm-tokens-per-second-by-gpu) · [fastgpu/llm-serving-gpu-benchmarks](https://huggingface.co/datasets/fastgpu/llm-serving-gpu-benchmarks) · [Live Model-to-GPU Matrix Space](https://huggingface.co/spaces/fastgpu/model-to-gpu-cost-matrix) · [fastgpu/comfyui-video-lora-gpu-benchmarks](https://huggingface.co/datasets/fastgpu/comfyui-video-lora-gpu-benchmarks) · [ComfyUI Video & LoRA Cost Space](https://huggingface.co/spaces/fastgpu/comfyui-video-lora-gpu-calculator) · [fastgpu/llm-finetune-gpu-benchmarks](https://huggingface.co/datasets/fastgpu/llm-finetune-gpu-benchmarks) · [fastgpu/cloud-gpu-prices](https://huggingface.co/datasets/fastgpu/cloud-gpu-prices) · [Hyperscaler vs GPU Cloud Savings Space](https://huggingface.co/spaces/fastgpu/hyperscaler-vs-gpu-cloud-calculator)
 
 *Some of the links are from our partners. We might earn a commission if you click one.*
