@@ -81,3 +81,16 @@ MIT
 
 Compare actual bills across repeated short GPU runs (CI tests, Whisper batches, ComfyUI bursts, OCR) with verified per-start minimum charges and hourly-vs-bill ranking reversals via `compare_short_gpu_jobs` or [fastgpu.co/gpu-cost-calculator](https://fastgpu.co/gpu-cost-calculator?utm_source=cursor&utm_medium=plugin&utm_campaign=short-gpu-jobs).
 <!-- /short-job-bill -->
+
+<!-- vram-benchmark-2027 -->
+### 2027 Live Cloud GPU `$/GB-VRAM/hr` & H100 / A100 / RTX 4090 Comparison
+
+Compare live cost per GB of VRAM (`$/GB-VRAM/hr`) and memory bandwidth per dollar (`GB/s per $/hr`) across 69 GPU clouds ([live matrix](https://fastgpu.co/gpu-pricing?utm_source=cursor&utm_medium=plugin&utm_campaign=vram-price-2027) | [Open in Colab](https://colab.research.google.com/github/founden-bot/fastgpu-cloud-gpu-prices/blob/main/notebooks/2027_vram_price_and_h100_a100_4090_picker.ipynb) | [Zenodo DOI 10.5281/zenodo.25888266](https://zenodo.org/records/25888266)):
+
+- **RTX 4090 (24 GB):** [$0.17/hr Packet.ai](https://fastgpu.co/providers/packet/rtx-4090?utm_source=cursor&utm_medium=plugin&utm_campaign=vram-price-2027) ($0.0071/GB-hr) | [$0.31/hr Vast.ai](https://fastgpu.co/providers/vast/rtx-4090?utm_source=cursor&utm_medium=plugin&utm_campaign=vram-price-2027) | [$0.34/hr RunPod](https://fastgpu.co/providers/runpod/rtx-4090?utm_source=cursor&utm_medium=plugin&utm_campaign=vram-price-2027)
+- **RTX PRO 6000 (96 GB):** [$0.76/hr Packet.ai](https://fastgpu.co/providers/packet/rtx-pro-6000?utm_source=cursor&utm_medium=plugin&utm_campaign=vram-price-2027) ($0.0079/GB-hr)
+- **A100 80GB:** [$0.79/hr Packet.ai](https://fastgpu.co/providers/packet/a100-80gb?utm_source=cursor&utm_medium=plugin&utm_campaign=vram-price-2027) | [$0.87/hr Vast.ai](https://fastgpu.co/providers/vast/a100-80gb?utm_source=cursor&utm_medium=plugin&utm_campaign=vram-price-2027) | [Vultr $300 free credit (125 hrs)](https://fastgpu.co/providers/vultr/a100-80gb?utm_source=cursor&utm_medium=plugin&utm_campaign=vram-price-2027)
+- **H100 PCIe & H100 SXM (80 GB):** [H100 PCIe $1.99/hr on RunPod (+ $10 Google bonus)](https://fastgpu.co/providers/runpod/h100-pcie?utm_source=cursor&utm_medium=plugin&utm_campaign=vram-price-2027) | [H100 SXM $1.74/hr on Vast.ai](https://fastgpu.co/providers/vast/h100-sxm?utm_source=cursor&utm_medium=plugin&utm_campaign=vram-price-2027)
+
+Some of the links are from our partners. We might earn a commission if you click one.
+<!-- /vram-benchmark-2027 -->
